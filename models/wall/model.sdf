@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+    <model name="wall">
+        <link name="body">
+            <collision name="wall_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <box>
+                        <size>15 1.0 10</size>
+                    </box>
+                </geometry>
+            </collision>
+            <visual name="wall_visual">
+                <geometry>
+                    <box>
+                        <size>15 1.0 10</size>
+                    </box>
+                </geometry>
+                <material>
+                    <ambient>1.0 1.0 1.0 1</ambient>
+                    <diffuse>1.0 1.0 1.0 1</diffuse>
+                    <specular>1 1 1 1</specular>
+                </material>
+            </visual>
+        </link>
+    </model>
+</sdf>

@@ -1,0 +1,27 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+    <model name="divider">
+        <link name="body">
+            <collision name="divider_collision">
+                <pose>0 0 0 0 0 0</pose>
+                <geometry>
+                    <box>
+                        <size>15 0.1 2</size>
+                    </box>
+                </geometry>
+            </collision>
+            <visual name="divider_visual">
+                <geometry>
+                    <box>
+                        <size>14 0.1 2</size>
+                    </box>
+                </geometry>
+                <material>
+                    <ambient>1.0 0.0 0.0 1</ambient>
+                    <diffuse>1.0 0.0 0.0 1</diffuse>
+                    <specular>1 0 0 1</specular>
+                </material>
+            </visual>
+        </link>
+    </model>
+</sdf>

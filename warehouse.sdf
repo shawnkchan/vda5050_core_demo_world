@@ -1,0 +1,412 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+    <world name="vda5050_client_demo_world">
+        <!-- Physics -->
+        <physics name="1ms" type="ignored">
+            <max_step_size>0.001</max_step_size>
+            <real_time_factor>1.0</real_time_factor>
+        </physics>
+
+        <!-- Plugins -->
+        <plugin
+            filename="gz-sim-physics-system"
+            name="gz::sim::systems::Physics">
+        </plugin>
+        <plugin
+            filename="gz-sim-user-commands-system"
+            name="gz::sim::systems::UserCommands">
+        </plugin>
+        <plugin
+            filename="gz-sim-scene-broadcaster-system"
+            name="gz::sim::systems::SceneBroadcaster">
+        </plugin>
+
+        <!-- Initial Camera Pose -->
+        <gui>
+            <camera name="camera">
+                <pose>0.71 0.38 0.90 0 0.49 0.10</pose>
+            </camera>
+        </gui>
+
+        <light type="point" name="light_1">
+            <pose>0 0 10 0 0 0</pose>
+            <cast_shadows>true</cast_shadows>
+            <attenuation>
+                <range>1000</range>
+                <constant>0.9</constant>
+                <linear>0.01</linear>
+                <quadratic>0.001</quadratic>
+            </attenuation>
+        </light>
+
+        <!-- Ground Plane -->
+        <include>
+            <uri>models/ground</uri>
+        </include>
+
+        <!-- ceiling -->
+        <!-- <include>
+            <uri>models/ceiling</uri>
+        </include> -->
+        
+        <!-- walls -->
+        <include>
+            <uri>models/wall</uri>
+            <name>wall_1</name>
+            <pose>0 15 5 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>models/wall</uri>
+            <name>wall_2</name>
+            <pose>0 -15 5 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>models/wall</uri>
+            <name>wall_3</name>
+            <pose>7.5 0 5 0 0 1.57</pose>
+            <experimental:params>
+                <visual element_id="body::wall_visual">
+                    <geometry action="modify">
+                        <box>
+                            <size>30 1.0 10</size>
+                        </box>
+                    </geometry>
+                </visual>
+            </experimental:params>
+        </include>
+
+        <include>
+            <uri>models/wall</uri>
+            <name>wall_4</name>
+            <pose>-7.5 0 5 0 0 1.57</pose>
+            <experimental:params>
+                <visual element_id="body::wall_visual">
+                    <geometry action="modify">
+                        <box>
+                            <size>30 1.0 10</size>
+                        </box>
+                    </geometry>
+                </visual>
+            </experimental:params>
+        </include>
+
+        <!-- pillars -->
+        <include>
+           <uri>models/pillar</uri>
+           <name>pillar_1</name>
+           <pose>-3 2 5 0 0 0</pose>
+        </include>
+
+        <include>
+          <uri>models/pillar</uri>
+          <name>pillar_2</name>
+          <pose>3 2 5 0 0 0</pose>
+        </include>
+
+        <include>
+        <uri>models/pillar</uri>
+        <name>pillar_3</name>
+         <pose>-3 -8 5 0 0 0</pose>
+        </include>
+
+        <include>
+        <uri>models/pillar</uri>
+        <name>pillar_4</name>
+        <pose>3 -8 5 0 0 0</pose>
+        </include>
+
+        <include>
+        <uri>models/pillar</uri>
+        <name>pillar_5</name>
+         <pose>-3 7 5 0 0 0</pose>
+        </include>
+
+        <include>
+        <uri>models/pillar</uri>
+        <name>pillar_6</name>
+        <pose>3 7 5 0 0 0</pose>
+        </include>
+
+        <include>
+        <uri>models/pillar</uri>
+        <name>pillar_7</name>
+         <pose>-3 12 5 0 0 0</pose>
+        </include>
+
+        <include>
+        <uri>models/pillar</uri>
+        <name>pillar_8</name>
+        <pose>3 12 5 0 0 0</pose>
+        </include>
+
+        <!-- divider -->
+        <include>
+            <uri>models/divider</uri>
+            <pose>-1 2 1 0 0 0</pose>
+        </include>
+
+        <!-- conveyors -->
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/Open-RMF/models/conveyor_block
+            </uri>
+            <name>conveyor_1</name>
+            <pose>6.5 0 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/Open-RMF/models/conveyor_block
+            </uri>
+            <name>conveyor_2</name>
+            <pose>6.5 0.5 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/Open-RMF/models/conveyor_block
+            </uri>
+            <name>conveyor_3</name>
+            <pose>6.5 1 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/Open-RMF/models/conveyor_block
+            </uri>
+            <name>conveyor_4</name>
+            <pose>6.5 1.5 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/Open-RMF/models/conveyor_block
+            </uri>
+            <name>conveyor_5</name>
+            <pose>6.5 2 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/Open-RMF/models/conveyor_block
+            </uri>
+            <name>conveyor_6</name>
+            <pose>6.5 2.5 0 0 0 0</pose>
+        </include>
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/Open-RMF/models/conveyor_block
+            </uri>
+            <name>conveyor_7</name>
+            <pose>6.5 3 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/Open-RMF/models/conveyor_block
+            </uri>
+            <name>conveyor_8</name>
+            <pose>6.5 3.5 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/Open-RMF/models/conveyor_block
+            </uri>
+            <name>conveyor_9</name>
+            <pose>6.5 4 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/Open-RMF/models/conveyor_block
+            </uri>
+            <name>conveyor_10</name>
+            <pose>6.5 4.5 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/Open-RMF/models/conveyor_block
+            </uri>
+            <name>conveyor_11</name>
+            <pose>6.5 5 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/Open-RMF/models/conveyor_block
+            </uri>
+            <name>conveyor_12</name>
+            <pose>6.5 5.5 0 0 0 0</pose>
+        </include>
+
+        <!-- empty pallet -->
+         <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/MovAi/models/pallet
+            </uri>
+            <pose>6.5 6.5 0 0 0 0</pose>
+        </include>
+
+        <!-- shelves -->
+        <include>
+            <uri>https://fuel.gazebosim.org/1.0/MovAi/models/shelf</uri>
+            <name>shelf_1</name>
+            <pose>-4 0 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>https://fuel.gazebosim.org/1.0/MovAi/models/shelf</uri>
+            <name>shelf_2</name>
+            <pose>-4 -2 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>https://fuel.gazebosim.org/1.0/MovAi/models/shelf</uri>
+            <name>shelf_3</name>
+            <pose>-4 -4 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>https://fuel.gazebosim.org/1.0/MovAi/models/shelf</uri>
+            <name>shelf_4</name>
+            <pose>-4 -6 0 0 0 0</pose>
+        </include>
+
+        <!-- loaded pallets -->
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/MovAi/models/pallet_box_mobile
+            </uri>
+            <name>pallet_1</name>
+            <pose>-6 5 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/MovAi/models/pallet_box_mobile
+            </uri>
+            <name>pallet_2</name>
+            <pose>-4 5 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/MovAi/models/pallet_box_mobile
+            </uri>
+            <name>pallet_3</name>
+            <pose>-2 5 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/MovAi/models/pallet_box_mobile
+            </uri>
+            <name>pallet_4</name>
+            <pose>-6 6 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/MovAi/models/pallet_box_mobile
+            </uri>
+            <name>pallet_5</name>
+            <pose>-4 6 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/MovAi/models/pallet_box_mobile
+            </uri>
+            <name>pallet_6</name>
+            <pose>-2 6 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/MovAi/models/pallet_box_mobile
+            </uri>
+            <name>pallet_7</name>
+            <pose>-6 8 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/MovAi/models/pallet_box_mobile
+            </uri>
+            <name>pallet_8</name>
+            <pose>-4 8 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/MovAi/models/pallet_box_mobile
+            </uri>
+            <name>pallet_9</name>
+            <pose>-2 8 0 0 0 0</pose>
+        </include>
+
+        <!-- AGVs -->
+        <include>
+            <uri>models/MiR100</uri>
+            <name>mir_1</name>
+            <pose>0 5 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>models/MiR100</uri>
+            <name>mir_2</name>
+            <pose>0 -5 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>models/MiR100</uri>
+            <name>mir_3</name>
+            <pose>0 -10 0 0 0 0</pose>
+        </include>
+
+        <!-- trolleys -->
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/OpenRobotics/models/TrolleyBox2
+            </uri>
+            <name>trolley_1</name>
+            <pose>0 -1 0 0 0 52.5</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/OpenRobotics/models/TrolleyBox2
+            </uri>
+            <name>trolley_2</name>
+            <pose>-1 -7 0 0 0 -50</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/OpenRobotics/models/TrolleyBox2
+            </uri>
+            <name>trolley_3</name>
+            <pose>4 -4 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/OpenRobotics/models/TrolleyBox2
+            </uri>
+            <name>trolley_4</name>
+            <pose>4 6 0 0 0 0</pose>
+        </include>
+
+        <include>
+            <uri>
+            https://fuel.gazebosim.org/1.0/OpenRobotics/models/TrolleyBox2
+            </uri>
+            <name>trolley_5</name>
+            <pose>2 9 0 0 0 40</pose>
+        </include>
+    </world>
+</sdf>

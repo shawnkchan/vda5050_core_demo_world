@@ -1,0 +1,21 @@
+<?xml version="1.0" ?>
+<sdf version="1.8">
+    <model name="ceiling">
+        <link name="body">
+            <visual name="ceiling_visual">
+                <pose>0 0 10 0 0 0</pose>
+                <geometry>
+                    <plane>
+                        <normal>0 0 1</normal>
+                        <size>30 50</size>
+                    </plane>
+                </geometry>
+                <material>
+                    <ambient>1 1 1</ambient>
+                    <diffuse>1 1 1 </diffuse>
+                    <specular>1 1 1</specular>
+                </material>
+            </visual>
+        </link>
+    </model>
+</sdf>
